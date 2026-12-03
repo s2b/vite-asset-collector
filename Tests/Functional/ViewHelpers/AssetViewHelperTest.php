@@ -417,7 +417,7 @@ final class AssetViewHelperTest extends AbstractViteFunctionalTestCase
                 'vite' => [
                     'source' => 'https://localhost:5173/@vite/client',
                     'attributes' => ['type' => 'module'],
-                    'options' => ['external' => true, 'priority' => true],
+                    'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                 ],
             ],
             $assetCollector->getJavaScripts(true)
@@ -428,7 +428,7 @@ final class AssetViewHelperTest extends AbstractViteFunctionalTestCase
                 'vite:Main.js' => [
                     'source' => 'https://localhost:5173/Main.js',
                     'attributes' => ['type' => 'module'],
-                    'options' => ['external' => true],
+                    'options' => ['external' => true, ...self::autoCspForNonInline()],
                 ],
             ],
             $assetCollector->getJavaScripts(false)
@@ -451,7 +451,7 @@ final class AssetViewHelperTest extends AbstractViteFunctionalTestCase
                 'vite' => [
                     'source' => 'https://localhost:5173/@vite/client',
                     'attributes' => ['type' => 'module'],
-                    'options' => ['external' => true, 'priority' => true],
+                    'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                 ],
             ],
             $assetCollector->getJavaScripts(true)
@@ -461,7 +461,7 @@ final class AssetViewHelperTest extends AbstractViteFunctionalTestCase
                 'vite:Main.scss' => [
                     'source' => 'https://localhost:5173/Main.scss',
                     'attributes' => ['media' => 'print', 'disabled' => 'disabled'],
-                    'options' => ['external' => true, 'priority' => true],
+                    'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                 ],
             ],
             $assetCollector->getStyleSheets(true)

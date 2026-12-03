@@ -46,12 +46,12 @@ final readonly class AssetRenderer implements AssetRendererInterface
                 if ($asset->cssEmbedding->ignore) {
                     return;
                 }
-                $this->renderViteClient($devServerUri, $request);
+                $this->renderViteClient($devServerUri, $request, $asset->csp);
                 $this->assetCollector->addStyleSheet(
                     'vite:' . $this->assetPathResolver->resolveSourcePath($asset->entry),
                     (string)$this->assetUriGenerator->generateDevUri($asset->entry, $devServerUri, $request),
                     $asset->cssEmbedding->getTagAttributes(),
-                    $this->prepareOptions(['priority' => $asset->cssEmbedding->priority]),
+                    $this->prepareOptions(['priority' => $asset->cssEmbedding->priority, 'csp' => $this->determineCspStatus($asset->csp, false)]),
                 );
                 return;
 
@@ -67,12 +67,12 @@ final readonly class AssetRenderer implements AssetRendererInterface
                 if ($asset->scriptEmbedding->nomodule) {
                     return;
                 }
-                $this->renderViteClient($devServerUri, $request);
+                $this->renderViteClient($devServerUri, $request, $asset->csp);
                 $this->assetCollector->addJavaScript(
                     'vite:' . $this->assetPathResolver->resolveSourcePath($asset->entry),
                     (string)$this->assetUriGenerator->generateDevUri($asset->entry, $devServerUri, $request),
                     $asset->scriptEmbedding->getDevServerTagAttributes(),
-                    $this->prepareOptions(['priority' => $asset->scriptEmbedding->priority])
+                    $this->prepareOptions(['priority' => $asset->scriptEmbedding->priority, 'csp' => $this->determineCspStatus($asset->csp, false)])
                 );
                 return;
 
@@ -256,7 +256,7 @@ final readonly class AssetRenderer implements AssetRendererInterface
         );
     }
 
-    private function renderViteClient(UriInterface $devServerUri, ServerRequestInterface $request): void
+    private function renderViteClient(UriInterface $devServerUri, ServerRequestInterface $request, ContentSecurityMode $csp): void
     {
         if ($this->assetCollector->hasJavaScript('vite')) {
             return;
@@ -276,7 +276,7 @@ final readonly class AssetRenderer implements AssetRendererInterface
             'vite',
             (string)$this->assetUriGenerator->generateDevUri(AssetFile::create('@vite/client'), $devServerUri, $request),
             ['type' => 'module'],
-            $this->prepareOptions(['priority' => true]),
+            $this->prepareOptions(['priority' => true, 'csp' => $this->determineCspStatus($csp, false)]),
         );
     }
 
