@@ -52,12 +52,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:path/to/Main.js' => [
                         'source' => 'https://localhost:5173/path/to/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -73,12 +73,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:path/to/Main.js' => [
                         'source' => 'https://localhost:5173/path/to/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -95,12 +95,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:path/to/Main.js' => [
                         'source' => 'https://localhost:5173/path/to/Main.js',
                         'attributes' => ['type' => 'module', 'async' => 'async', 'otherAttribute' => 'otherValue'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -114,12 +114,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:path/to/Main.js' => [
                         'source' => 'https://localhost:5173/path/to/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -140,12 +140,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:path/to/Main.js' => [
                         'source' => 'https://localhost:5173/path/to/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -173,12 +173,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:typo3conf/ext/test_extension/Resources/Private/JavaScript/Main.js' => [
                         'source' => 'https://localhost:5173/typo3conf/ext/test_extension/Resources/Private/JavaScript/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -191,12 +191,12 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                     'vite:typo3conf/ext/symlink_extension/Resources/Private/JavaScript/Main.js' => [
                         'source' => 'https://localhost:5173/typo3conf/ext/symlink_extension/Resources/Private/JavaScript/Main.js',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -213,14 +213,14 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
                 'expectedDevStyleSheets' => [
                     'vite:path/to/Main.css' => [
                         'source' => 'https://localhost:5173/path/to/Main.css',
                         'attributes' => ['media' => 'screen', 'otherAttribute' => 'otherValue'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -238,14 +238,14 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
                 'expectedDevStyleSheets' => [
                     'vite:path/to/Main.css' => [
                         'source' => 'https://localhost:5173/path/to/Main.css',
                         'attributes' => ['media' => 'screen', 'otherAttribute' => 'otherValue'],
-                        'options' => ['external' => true],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
             ],
@@ -259,14 +259,73 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     'vite' => [
                         'source' => 'https://localhost:5173/@vite/client',
                         'attributes' => ['type' => 'module'],
-                        'options' => ['external' => true, 'priority' => true],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
                     ],
                 ],
                 'expectedDevStyleSheets' => [
                     'vite:path/to/Main.css' => [
                         'source' => 'https://localhost:5173/path/to/Main.css',
                         'attributes' => [],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
+                    ],
+                ],
+            ],
+            'withCsp' => [
+                'asset' => Asset::create(
+                    entry: 'path/to/Main.js',
+                    csp: ContentSecurityMode::Enabled,
+                ),
+                'devServerUri' => new Uri('https://localhost:5173'),
+                'expectedDevJavaScripts' => [
+                    'vite' => [
+                        'source' => 'https://localhost:5173/@vite/client',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true, 'priority' => true, self::cspOptionName() => true],
+                    ],
+                    'vite:path/to/Main.js' => [
+                        'source' => 'https://localhost:5173/path/to/Main.js',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true, self::cspOptionName() => true],
+                    ],
+                ],
+            ],
+            'withCspForCssEntrypoint' => [
+                'asset' => Asset::create(
+                    entry: 'path/to/Main.css',
+                    csp: ContentSecurityMode::Enabled,
+                ),
+                'devServerUri' => new Uri('https://localhost:5173'),
+                'expectedDevJavaScripts' => [
+                    'vite' => [
+                        'source' => 'https://localhost:5173/@vite/client',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true, 'priority' => true, self::cspOptionName() => true],
+                    ],
+                ],
+                'expectedDevStyleSheets' => [
+                    'vite:path/to/Main.css' => [
+                        'source' => 'https://localhost:5173/path/to/Main.css',
+                        'attributes' => [],
+                        'options' => ['external' => true, 'priority' => true, self::cspOptionName() => true],
+                    ],
+                ],
+            ],
+            'withoutCsp' => [
+                'asset' => Asset::create(
+                    entry: 'path/to/Main.js',
+                    csp: ContentSecurityMode::Disabled,
+                ),
+                'devServerUri' => new Uri('https://localhost:5173'),
+                'expectedDevJavaScripts' => [
+                    'vite' => [
+                        'source' => 'https://localhost:5173/@vite/client',
+                        'attributes' => ['type' => 'module'],
                         'options' => ['external' => true, 'priority' => true],
+                    ],
+                    'vite:path/to/Main.js' => [
+                        'source' => 'https://localhost:5173/path/to/Main.js',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true],
                     ],
                 ],
             ],
