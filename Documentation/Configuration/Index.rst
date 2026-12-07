@@ -147,6 +147,9 @@ The manual Vite configuration could look something like this:
             },
             outDir: resolve(rootPath, VITE_OUTPUT_PATH),
         },
+        resolve: {
+            preserveSymlinks: true,
+        },
         css: {
             devSourcemap: true,
         },
