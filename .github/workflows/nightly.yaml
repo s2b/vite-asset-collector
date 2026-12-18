@@ -22,7 +22,7 @@ jobs:
     uses: ./.github/workflows/_test.yaml
     with:
       php-version: 8.5
-      typo3-version: '^14'
+      typo3-version: '14.3.x-dev@dev'
       unit-coverage-name: coverage-unit-lts
       functional-coverage-name: coverage-functional-lts
       phpstan-config: 'Build/CodeQuality/phpstan14.neon'
@@ -32,7 +32,7 @@ jobs:
     uses: ./.github/workflows/_test.yaml
     with:
       php-version: 8.4
-      typo3-version: '^13'
+      typo3-version: '13.4.x-dev@dev'
       unit-coverage-name: coverage-unit-13
       functional-coverage-name: coverage-functional-13
       phpstan-config: 'Build/CodeQuality/phpstan13.neon'
