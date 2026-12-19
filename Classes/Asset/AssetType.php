@@ -24,4 +24,15 @@ enum AssetType
             default => self::Other,
         };
     }
+
+    /**
+     * Determines the type of a source file or module id that is passed to vite as entry.
+     * In contrast to output files, locators without file extension are treated as
+     * JavaScript modules, which is what vite plugins usually provide under such module ids
+     * (e.g. "@vite-plugin-svg-spritemap/client").
+     */
+    public static function fromSourceExtension(string $extension): self
+    {
+        return $extension === '' ? self::Script : self::fromFileExtension($extension);
+    }
 }

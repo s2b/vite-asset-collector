@@ -173,3 +173,26 @@ The current Vite context is available as request attribute:
     }
 
 See :ref:`extending-events-build-vite-context` to customize the context.
+
+..  _php-api-vite-context-dev-modules:
+
+Module ids provided by Vite plugins
+-----------------------------------
+
+The Vite context can also be used to embed assets that are only available
+on the dev server. Some Vite plugins serve JavaScript modules that don't
+correspond to a file, for example the client of `vite-plugin-svg-spritemap`.
+These module ids can be used as entry as well:
+
+..  code-block:: php
+
+    use Praetorius\ViteAssetCollector\Asset\Asset;
+
+    $viteContext = $request->getAttribute('vite.context');
+    if ($viteContext?->useDevServer) {
+        $this->assetRenderer->renderDevAsset(
+            Asset::create(entry: '@vite-plugin-svg-spritemap/client'),
+            $viteContext->devServer,
+            $request,
+        );
+    }
