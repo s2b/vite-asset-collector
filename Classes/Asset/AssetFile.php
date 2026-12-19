@@ -12,13 +12,19 @@ final readonly class AssetFile
         public AssetType $type,
     ) {}
 
-    public static function create(string $locator): self
+    /**
+     * @param string $locator Path to a source file
+     *                        (e.g. "EXT:sitepackage/Resources/Private/Main.js")
+     *                        or a module id that is resolved by a vite plugin
+     *                        (e.g. "@vite-plugin-svg-spritemap/client")
+     */
+    public static function create(string $locator, ?AssetType $type = null): self
     {
         $extension = strtolower(pathinfo($locator, PATHINFO_EXTENSION));
         return new self(
             locator: $locator,
             extension: $extension,
-            type: AssetType::fromFileExtension($extension),
+            type: $type ?? AssetType::fromSourceExtension($extension),
         );
     }
 }

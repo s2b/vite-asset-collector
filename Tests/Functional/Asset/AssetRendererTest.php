@@ -123,6 +123,24 @@ final class AssetRendererTest extends AbstractViteFunctionalTestCase
                     ],
                 ],
             ],
+            'moduleIdFromVitePlugin' => [
+                'asset' => Asset::create(
+                    entry: '@vite-plugin-svg-spritemap/client',
+                ),
+                'devServerUri' => new Uri('https://localhost:5173'),
+                'expectedDevJavaScripts' => [
+                    'vite' => [
+                        'source' => 'https://localhost:5173/@vite/client',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true, 'priority' => true, ...self::autoCspForNonInline()],
+                    ],
+                    'vite:@vite-plugin-svg-spritemap/client' => [
+                        'source' => 'https://localhost:5173/@vite-plugin-svg-spritemap/client',
+                        'attributes' => ['type' => 'module'],
+                        'options' => ['external' => true, ...self::autoCspForNonInline()],
+                    ],
+                ],
+            ],
             'nomoduleIsSkipped' => [
                 'asset' => Asset::create(
                     entry: 'path/to/Main.js',
