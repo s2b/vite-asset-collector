@@ -21,5 +21,9 @@
 		"assets": [
 			"assets/Logo-Dq7rT2mN.svg"
 		]
+	},
+	"spritemap.svg": {
+		"file": "assets/spritemap.d618a104.svg",
+		"src": "spritemap.svg"
 	}
 }

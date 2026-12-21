@@ -7,6 +7,7 @@ namespace Praetorius\ViteAssetCollector\Tests\Functional\Utility;
 use PHPUnit\Framework\Attributes\Test;
 use Praetorius\ViteAssetCollector\Asset\Asset;
 use Praetorius\ViteAssetCollector\Asset\AssetFile;
+use Praetorius\ViteAssetCollector\Asset\Icon;
 use Praetorius\ViteAssetCollector\Context\ViteContext;
 use Praetorius\ViteAssetCollector\Exception\ViteException;
 use Praetorius\ViteAssetCollector\Tests\Functional\AbstractViteFunctionalTestCase;
@@ -14,10 +15,12 @@ use Praetorius\ViteAssetCollector\Utility\ViteHelper;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Http\Uri;
 use TYPO3\CMS\Core\Page\AssetCollector;
+use TYPO3\CMS\Core\Page\PageRenderer;
 
 final class ViteHelperTest extends AbstractViteFunctionalTestCase
 {
     private const ValidManifest = 'fileadmin/Fixtures/ValidManifest/.vite/manifest.json';
+    private const SpritemapManifest = 'fileadmin/Fixtures/SpritemapManifest/.vite/manifest.json';
 
     protected array $configurationToUseInTestInstance = [
         'EXTENSIONS' => [
@@ -165,6 +168,34 @@ final class ViteHelperTest extends AbstractViteFunctionalTestCase
             $this->createRequestWithViteContext(false),
             self::ValidManifest,
         );
+    }
+
+    #[Test]
+    public function renderIconUsesSpritemapWithoutDevServer(): void
+    {
+        $tag = $this->get(ViteHelper::class)->renderIcon(Icon::create('sprite-logo'), $this->createRequestWithViteContext(false), self::SpritemapManifest);
+
+        self::assertSame('<svg aria-hidden="true" width="1em" height="1em"><use href="#sprite-logo" /></svg>', $tag->render());
+        $footerData = $this->get(PageRenderer::class)->getState()['footerData'];
+        self::assertCount(1, $footerData);
+        self::assertStringContainsString('<symbol id="sprite-logo"', $footerData[0]);
+    }
+
+    #[Test]
+    public function renderIconUsesDevServer(): void
+    {
+        $tag = $this->get(ViteHelper::class)->renderIcon(Icon::create('sprite-logo'), $this->createRequestWithViteContext(true), self::SpritemapManifest);
+
+        self::assertSame('<svg aria-hidden="true" width="1em" height="1em"><use href="#sprite-logo" /></svg>', $tag->render());
+        self::assertArrayHasKey('vite:@vite-plugin-svg-spritemap/client', $this->get(AssetCollector::class)->getJavaScripts());
+    }
+
+    #[Test]
+    public function renderIconAcceptsIconWithSpritemap(): void
+    {
+        $this->expectException(ViteException::class);
+        $this->expectExceptionCode(1690735353);
+        $this->get(ViteHelper::class)->renderIcon(Icon::create('sprite-logo', 'nonexistent.svg'), $this->createRequestWithViteContext(false), self::SpritemapManifest);
     }
 
     private function createRequestWithViteContext(bool $useDevServer, string $devServerUri = 'https://localhost:5173'): ServerRequestInterface

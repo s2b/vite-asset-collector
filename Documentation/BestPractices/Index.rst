@@ -179,6 +179,97 @@ preferred. Automatic `@` aliases can be disabled in the `vite.config.js`:
         plugins: [typo3({ aliases: 'EXT' })],
     });
 
+..  _svg-sprites:
+
+SVG Sprites
+===========
+
+Icons can be combined into an SVG sprite with
+`vite-plugin-svg-spritemap <https://github.com/SpiriitLabs/vite-plugin-svg-spritemap>`__
+and then be embedded with the :ref:`<vite:icon> <viewhelper-icon>` ViewHelper.
+Only the icons that are actually used on a page are added to its HTML. This
+requires no additional request, and icons can inherit the text color if the
+SVG files use `currentColor`.
+
+..  _svg-sprites-vite:
+
+Vite Setup
+----------
+
+First, install the Vite plugin:
+
+..  tabs::
+
+    ..  group-tab:: npm
+
+        ..  code-block:: sh
+
+            npm install --save-dev @spiriit/vite-plugin-svg-spritemap
+
+    ..  group-tab:: pnpm
+
+        ..  code-block:: sh
+
+            pnpm add --save-dev @spiriit/vite-plugin-svg-spritemap
+
+    ..  group-tab:: yarn
+
+        ..  code-block:: sh
+
+            yarn add --dev @spiriit/vite-plugin-svg-spritemap
+
+Then add it to your `vite.config.js` and specify which SVG files should be
+part of the sprite:
+
+..  code-block:: javascript
+    :caption: vite.config.js
+
+    import { defineConfig } from "vite";
+    import typo3 from "vite-plugin-typo3";
+    import VitePluginSvgSpritemap from "@spiriit/vite-plugin-svg-spritemap";
+
+    export default defineConfig({
+        plugins: [
+            typo3(),
+            VitePluginSvgSpritemap("./packages/sitepackage/Resources/Private/Icons/*.svg", {
+                injectSvgOnDev: true,
+            }),
+        ],
+    });
+
+The sprite doesn't need to be imported in an entrypoint file: The plugin adds it to
+the build output and to the :file:`manifest.json` file as `spritemap.svg`.
+
+The option `injectSvgOnDev` is required for the Vite dev server: The
+ViewHelper then embeds the plugin's client script, which adds the whole sprite
+to the page and updates it via hot module replacement if SVG files are added,
+changed or removed.
+
+..  _svg-sprites-usage:
+
+Using Icons
+-----------
+
+The name of an icon consists of the plugin's prefix `sprite-` and the name of
+the SVG file, so :file:`Icons/arrow-right.svg` becomes `sprite-arrow-right`:
+
+..  code-block:: html
+
+    <vite:icon name="sprite-arrow-right" class="icon" />
+
+The icon references the symbol in the sprite, which is added once to the end of
+the page:
+
+..  code-block:: html
+
+    <svg aria-hidden="true" width="1em" height="1em" class="icon"><use href="#sprite-arrow-right" /></svg>
+
+Default attributes, accessibility and all arguments are described in the
+:ref:`ViewHelper reference <viewhelper-icon>`. In PHP, icons can be rendered
+with :ref:`ViteHelper::renderIcon() <php-api-vitehelper-render-icon>`. The way
+icons are embedded can be changed by replacing the
+:ref:`IconRendererInterface <extending-interfaces-icon-renderer>`.
+
 ..  _functional-tests:
 
 Configuration for Functional Tests

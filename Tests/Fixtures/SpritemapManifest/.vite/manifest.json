@@ -1,0 +1,22 @@
+{
+	"spritemap.svg": {
+		"file": "assets/spritemap.d618a104.svg",
+		"src": "spritemap.svg"
+	},
+	"icons.svg": {
+		"file": "assets/spritemap.d618a104.svg",
+		"src": "icons.svg"
+	},
+	"missing.svg": {
+		"file": "assets/missing.svg",
+		"src": "missing.svg"
+	},
+	"invalid.svg": {
+		"file": "assets/invalid.svg",
+		"src": "invalid.svg"
+	},
+	"empty.svg": {
+		"file": "assets/empty.svg",
+		"src": "empty.svg"
+	}
+}

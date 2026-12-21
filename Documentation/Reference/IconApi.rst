@@ -1,4 +1,4 @@
-:navigation-title: Icon API
+:navigation-title: TYPO3 Icon API
 
 ..  include:: /Includes.rst.txt
 
@@ -30,3 +30,6 @@ To register a new icon, add the following to the `Configuration/Icons.php` file:
 
 Then you can use the :ref:`Icon ViewHelper <core:icon> <t3viewhelper:typo3-core-icon>`
 to use the icon in your templates.
+
+To embed icons from an SVG sprite in the frontend, including support for the
+Vite dev server, see :ref:`svg-sprites`.

@@ -44,6 +44,20 @@ Asset path resolvers are responsible for resolving provided path strings
 
 :php:`\Praetorius\ViteAssetCollector\Asset\AssetPathResolverInterface`
 
+..  _extending-interfaces-icon-renderer:
+
+IconRendererInterface
+=====================
+
+Icon renderers are responsible for embedding SVG icons, either in dev server
+or in build context. They are used by the
+:ref:`<vite:icon> <viewhelper-icon>` ViewHelper and return a
+:php:`\TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder`, which can be extended
+with additional attributes and content before it's rendered. The default
+implementation inlines the used symbols of an SVG sprite, see :ref:`svg-sprites`.
+
+:php:`\Praetorius\ViteAssetCollector\Asset\IconRendererInterface`
+
 ..  _extending-interfaces-replace:
 
 Replacing or decorating a service
