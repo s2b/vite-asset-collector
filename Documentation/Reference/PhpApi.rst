@@ -85,6 +85,29 @@ Generating URIs
 Depending on your use case, you might want to cast the resulting value to
 string since `generateUri()` returns a `UriInterface` object.
 
+..  _php-api-vitehelper-render-icon:
+
+Rendering icons
+---------------
+
+Icons from an SVG sprite, which are also rendered by the
+:ref:`<vite:icon> <viewhelper-icon>` ViewHelper, are returned as
+:php:`\TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder`, which can be extended
+before it's rendered:
+
+..  code-block:: php
+
+    use Praetorius\ViteAssetCollector\Asset\Icon;
+
+    $tag = $this->viteHelper->renderIcon(Icon::create('sprite-logo'), $request);
+    $tag->addAttribute('class', 'icon');
+    $html = $tag->render();
+
+The sprite is looked up by its default name `spritemap.svg` in the
+:file:`manifest.json` file. A different name can be passed as second argument
+to :php:`Icon::create()`, e.g. `Icon::create('sprite-logo', 'logos.svg')`.
+See :ref:`svg-sprites` for the Vite setup.
+
 ..  _php-api-asset:
 
 Asset configuration

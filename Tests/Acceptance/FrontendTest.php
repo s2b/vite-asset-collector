@@ -56,6 +56,21 @@ final class FrontendTest extends TestCase
     }
 
     #[Test]
+    public function buildModeEmbedsUsedIconsFromSpritemap(): void
+    {
+        $page = $this->fetchPage();
+
+        self::assertSame(
+            ['#sprite-logo', '#sprite-logo'],
+            $this->queryValues($page, '//svg[@id="icon-1" or @id="icon-2"]/use/@href'),
+        );
+        // Each used icon is embedded once, unused icons are omitted
+        self::assertSame(['sprite-logo'], $this->queryValues($page, '//symbol/@id'));
+        // Symbol is added after the page content
+        self::assertCount(1, $page->query('//svg[@id="icon-2"]/following::symbol[@id="sprite-logo"]') ?: []);
+    }
+
+    #[Test]
     public function buildModeOnlyReferencesReachableLocalUrls(): void
     {
         $page = $this->fetchPage();
@@ -81,6 +96,7 @@ final class FrontendTest extends TestCase
                 $devServerUri . '/@vite/client',
                 $devServerUri . '/.Build/vendor/praetorius/vite-asset-collector-test-sitepackage/Resources/Private/JavaScript/Main.js',
                 $devServerUri . '/.Build/vendor/praetorius/vite-asset-collector-test-sitepackage/Resources/Private/JavaScript/Default.js',
+                $devServerUri . '/@vite-plugin-svg-spritemap/client',
             ],
             $this->queryValues($page, '//script[@type="module"]/@src'),
         );
@@ -89,6 +105,9 @@ final class FrontendTest extends TestCase
             $this->findAttribute($page, '//img[@id="logo"]/@src'),
         );
         self::assertSame([], $this->queryValues($page, '//link[@rel="stylesheet"]/@href | //link[@rel="modulepreload"]/@href | //style'));
+        // Sprite is injected by the plugin's client script during development
+        self::assertSame(['#sprite-logo', '#sprite-logo'], $this->queryValues($page, '//svg/use/@href'));
+        self::assertSame([], $this->queryValues($page, '//symbol/@id'));
     }
 
     private function assertAssetIsServed(string $url, string $expectedFile): void
